@@ -1,4 +1,5 @@
 import FormLayout from "@/components/layouts/FormLayout"
+import Link from "next/link"
 
 
 
@@ -27,6 +28,14 @@ const SignIn = () => {
             />
         </div>
       </form>
+
+      {/* FOOTER */}
+      <div className="text-sm text-gray-400 text-center mt-6">
+        Create a new account. {" "}
+        <Link href="/register" className="text-teal-400 hover:text-teal-300 ">
+            Register
+        </Link>
+      </div>
     </FormLayout>
   )
 }
