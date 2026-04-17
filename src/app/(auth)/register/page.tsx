@@ -1,3 +1,5 @@
+"use client"
+
 import FormLayout from "@/components/layouts/FormLayout"
 import Link from "next/link"
 import { FaGithub } from "react-icons/fa"
@@ -12,7 +14,7 @@ const formSchema = z
         name: z.string().min(5, { message: "Name must be at least 5 characters."}),
         email: z.email({ message: "Enter a valid Email."}), 
         password: z.string().min(6, { message: "Must have at least 6 characters."}),
-        confirmPassword: z.string()
+        confirmPassword: z.string().min(6, { message: "Please just confirm your typed password."}),
     })
     .refine((data) => data.password === data.confirmPassword, {
         message: "passwords do not match.",
@@ -22,51 +24,72 @@ const formSchema = z
     type FormData = z.infer<typeof formSchema>
 
 const Register = () => {
-    const { register } = useForm<FormData>({ resolver: zodResolver(formSchema)})
+    const {
+        register,
+        handleSubmit,
+        formState: {errors},
+    } = useForm<FormData>({ resolver: zodResolver(formSchema) })
 
-
+    const onSubmit = async (data: FormData) => {
+        console.log(data)
+    }
 
   return (
     <FormLayout
         title="Create an Account"
         subTitle="Sign up to get Started"
     >
-      <form className="space-y-5">
+      <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
         <div>
             <label className="block text-sm text-gray-300 mb-1">Name</label>
             <input 
                 {...register("name")}
                 type="text" 
                 placeholder="John Doe"
-                className={`w-full rounded-lg bg-gray-800 border px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 border-gray-700 focus:ring-teal-500`}
+                className={`w-full rounded-lg bg-gray-800 border px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 
+                ${errors.name ? "border-red-500 focus:ring-red-500" : "border-gray-700 focus:ring-teal-500"}    
+                `}
             />
+            { errors.name && <p className="text-xs mt-1 text-red-400">{errors.name.message}</p>}
         </div>
         
         <div>
             <label className="block text-sm text-gray-300 mb-1">Email</label>
             <input 
+                {...register("email")}
                 type="email" 
                 placeholder="john@3example.com"
-                className={`w-full rounded-lg bg-gray-800 border px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 border-gray-700 focus:ring-teal-500`}
+                className={`w-full rounded-lg bg-gray-800 border px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 border-gray-700 focus:ring-teal-500
+                ${errors.email ? "border-red-500 focus:ring-red-500" : "border-gray-700 focus:ring-teal-500"}    
+                `}
             />
+            { errors.email && <p className="text-xs mt-1 text-red-400">{errors.email.message}</p>}
         </div>
         
         <div>
             <label className="block text-sm text-gray-300 mb-1">Password</label>
             <input 
+                {...register("password")}
                 type="password" 
                 placeholder="*********"
-                className={`w-full rounded-lg bg-gray-800 border px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 border-gray-700 focus:ring-teal-500`}
+                className={`w-full rounded-lg bg-gray-800 border px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 border-gray-700 focus:ring-teal-500
+                ${errors.password ? "border-red-500 focus:ring-red-500" : "border-gray-700 focus:ring-teal-500"}    
+                `}
             />
+            { errors.password && <p className="text-xs mt-1 text-red-400">{errors.password.message}</p>}
         </div>
         
         <div>
             <label className="block text-sm text-gray-300 mb-1">Confirm Password</label>
             <input 
+                {...register("confirmPassword")}
                 type="password" 
                 placeholder="*********"
-                className={`w-full rounded-lg bg-gray-800 border px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 border-gray-700 focus:ring-teal-500`}
+                className={`w-full rounded-lg bg-gray-800 border px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 border-gray-700 focus:ring-teal-500
+                ${errors.confirmPassword ? "border-red-500 focus:ring-red-500" : "border-gray-700 focus:ring-teal-500"}    
+                `}
             />
+            { errors.confirmPassword && <p className="text-xs mt-1 text-red-400">{errors.confirmPassword.message}</p>}
         </div>
         
         <button 
